@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build and coverage output
+.next/
+out/
+build/
+dist/
+artifacts/
+cache/
+coverage/
+coverage.json
+typechain-types/
+
+# Environment and local settings
+.env
+.env.local
+.env.*.local
+
+# Local/editor files
+.DS_Store
+*.tsbuildinfo
+npm-debug.log*

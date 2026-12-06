@@ -1,0 +1,20 @@
+{
+  "name": "votechain",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VoteChain monorepo runner",
+  "scripts": {
+    "setup": "node -e \"const fs=require('fs');const path=require('path');const cp=require('child_process');const root=process.cwd();const dirs=['contracts','frontend'];for(const dir of dirs){const modules=path.join(root,dir,'node_modules');if(!fs.existsSync(modules)){console.log(`[setup] Installing dependencies in ${dir}...`);cp.execSync('npm install',{cwd:path.join(root,dir),stdio:'inherit'});}else{console.log(`[setup] ${dir}/node_modules already exists, skipping install.`);}}const envExample=path.join(root,'frontend','.env.example');const envLocal=path.join(root,'frontend','.env.local');if(!fs.existsSync(envLocal)){fs.copyFileSync(envExample,envLocal);console.log('[setup] Copied frontend/.env.example to frontend/.env.local');}else{console.log('[setup] frontend/.env.local already exists, skipping copy.');}\"",
+    "dev": "npm run setup && node -e \"const {spawn}=require('child_process');const isWin=process.platform==='win32';const cmd=isWin?'powershell':'bash';const args=isWin?['-NoProfile','-ExecutionPolicy','Bypass','-File','./run-all.ps1']:['./run-all.sh'];const child=spawn(cmd,args,{stdio:'inherit'});child.on('error',(err)=>{console.error(err.message);process.exit(1);});child.on('exit',(code)=>process.exit(code??0));\"",
+    "node": "npm --prefix contracts run node",
+    "deploy": "wait-on tcp:127.0.0.1:8545 --timeout 60000 --interval 1000 && npm --prefix contracts run deploy:local",
+    "seed": "wait-on tcp:127.0.0.1:8545 --timeout 60000 --interval 1000 && npm --prefix contracts run seed:local",
+    "web": "npm --prefix frontend run dev",
+    "test": "concurrently -k -n contracts,frontend \"npm --prefix contracts run test\" \"npm --prefix frontend run typecheck\"",
+    "clean": "node -e \"const fs=require('fs');const path=require('path');const cp=require('child_process');cp.execSync('npm --prefix contracts run clean',{stdio:'inherit'});for(const rel of ['frontend/.next']){const p=path.join(process.cwd(),rel);if(fs.existsSync(p)){fs.rmSync(p,{recursive:true,force:true});console.log(`[clean] Removed ${rel}`);}}\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "wait-on": "^8.0.1"
+  }
+}

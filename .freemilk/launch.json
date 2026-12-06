@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "VoteChain",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-lc",
+        "( cd contracts && CHOKIDAR_USEPOLLING=1 npm run node ) & sleep 6; cd contracts && npm run deploy:local && npm run seed:local && cd ../frontend && WATCHPACK_POLLING=1 npm run dev -- --webpack"
+      ],
+      "port": 3000
+    }
+  ]
+}
