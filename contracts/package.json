@@ -11,6 +11,7 @@
     "node": "hardhat node",
     "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
     "seed:local": "hardhat run scripts/seed.ts --network localhost",
+    "demo:local": "hardhat run scripts/demo.ts --network localhost",
     "deploy:sepolia": "hardhat run scripts/deploy.ts --network sepolia",
     "verify:sepolia": "hardhat run scripts/verify.ts --network sepolia",
     "gas": "REPORT_GAS=true hardhat test",

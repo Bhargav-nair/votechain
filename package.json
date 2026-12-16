@@ -10,7 +10,7 @@
     "deploy": "wait-on tcp:127.0.0.1:8545 --timeout 60000 --interval 1000 && npm --prefix contracts run deploy:local",
     "seed": "wait-on tcp:127.0.0.1:8545 --timeout 60000 --interval 1000 && npm --prefix contracts run seed:local",
     "web": "npm --prefix frontend run dev",
-    "test": "concurrently -k -n contracts,frontend \"npm --prefix contracts run test\" \"npm --prefix frontend run typecheck\"",
+    "test": "concurrently --kill-others-on-fail -n contracts,frontend \"npm --prefix contracts run test\" \"npm --prefix frontend run typecheck\"",
     "clean": "node -e \"const fs=require('fs');const path=require('path');const cp=require('child_process');cp.execSync('npm --prefix contracts run clean',{stdio:'inherit'});for(const rel of ['frontend/.next']){const p=path.join(process.cwd(),rel);if(fs.existsSync(p)){fs.rmSync(p,{recursive:true,force:true});console.log(`[clean] Removed ${rel}`);}}\""
   },
   "devDependencies": {

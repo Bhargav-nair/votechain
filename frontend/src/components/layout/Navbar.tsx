@@ -12,8 +12,8 @@ import { cn } from '@/lib/cn';
 
 export function Navbar() {
   const pathname = usePathname();
-  const { isAdmin } = useWallet();
-  const links = NAV_LINKS.filter((link) => !link.adminOnly || isAdmin);
+  const { isAdmin, isDefaultAdmin } = useWallet();
+  const links = NAV_LINKS.filter((link) => !link.adminOnly || isAdmin || isDefaultAdmin);
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">

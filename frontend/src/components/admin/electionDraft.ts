@@ -122,7 +122,8 @@ export function candidateRowsValid(errors: CandidateRowErrors[]): boolean {
 export function candidatesProblem(rows: CandidateDraft[]): string | null {
   const filled = rows.filter((row) => row.name.trim().length > 0);
   if (filled.length < 2) return 'An election needs at least 2 candidates before voting can open.';
-  if (rows.length > MAX_CANDIDATES) return `An election can hold at most ${MAX_CANDIDATES} candidates.`;
+  if (rows.length > MAX_CANDIDATES)
+    return `An election can hold at most ${MAX_CANDIDATES} candidates.`;
   return null;
 }
 

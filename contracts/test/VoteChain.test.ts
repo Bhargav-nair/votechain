@@ -1297,6 +1297,86 @@ describe("VoteChain", () => {
       expect(openCounts).to.deep.equal([1n, 0n, 0n]);
     });
   });
+
+  // -------------------------------------------------------------------
+  describe("Security and edge cases", () => {
+    it("reverts InvalidTimes instead of arithmetic overflow on extreme uint256 timestamps", async () => {
+      const { voteChain } = await loadFixture(deployFixture);
+      const max = ethers.MaxUint256;
+
+      await expect(voteChain.createElection("Overflow", "", max, max, 0, OPEN)).to.be.revertedWithCustomError(
+        voteChain,
+        "InvalidTimes"
+      );
+
+      const startTime = (await time.latest()) + LEAD;
+      await expect(
+        voteChain.createElection("EndBeforeStart", "", startTime, startTime - 1, 0, OPEN)
+      ).to.be.revertedWithCustomError(voteChain, "InvalidTimes");
+
+      await expect(
+        voteChain.createElection("Overflow Sealed", "", startTime, max, max, SEALED)
+      ).to.be.revertedWithCustomError(voteChain, "InvalidTimes");
+
+      await expect(
+        voteChain.createElection("RevealBeforeEnd", "", startTime, startTime + VOTING_LEN, startTime, SEALED)
+      ).to.be.revertedWithCustomError(voteChain, "InvalidTimes");
+    });
+
+    it("rejects cross-election commitment replay in Sealed mode", async () => {
+      const { voteChain, voter1, voter2, voter3 } = await loadFixture(deployFixture);
+      const startTime = (await time.latest()) + LEAD;
+      const endTime = startTime + VOTING_LEN;
+      const revealEndTime = endTime + REVEAL_LEN;
+
+      await voteChain.createElection("Sealed A", "", startTime, endTime, revealEndTime, SEALED);
+      await voteChain.addCandidates(1, ["A", "B"], ["", ""]);
+      await voteChain.registerVoters(1, [voter1.address, voter2.address]);
+
+      await voteChain.createElection("Sealed B", "", startTime, endTime, revealEndTime, SEALED);
+      await voteChain.addCandidates(2, ["X", "Y"], ["", ""]);
+      await voteChain.registerVoters(2, [voter1.address, voter3.address]);
+
+      await time.increaseTo(startTime + 1);
+
+      // Commitment created for election 1 is submitted to election 2.
+      const commitmentFor1 = commitmentOf(1, 1, SALT_A, voter1.address);
+      await voteChain.connect(voter1).commitVote(2, commitmentFor1);
+
+      await time.increaseTo(endTime + 1);
+      await expect(voteChain.connect(voter1).revealVote(2, 1, SALT_A)).to.be.revertedWithCustomError(
+        voteChain,
+        "InvalidCommitment"
+      );
+    });
+
+    it("allows re-registering a voter removed during Setup and lets them vote", async () => {
+      const { voteChain, voter1, startTime, openId } = await loadFixture(electionsFixture);
+
+      await voteChain.removeVoter(openId, voter1.address);
+      expect(await voteChain.isVoterRegistered(openId, voter1.address)).to.equal(false);
+
+      await voteChain.registerVoters(openId, [voter1.address]);
+      expect(await voteChain.isVoterRegistered(openId, voter1.address)).to.equal(true);
+
+      await time.increaseTo(startTime + 1);
+      await expect(voteChain.connect(voter1).vote(openId, 1)).to.emit(voteChain, "VoteCast");
+    });
+
+    it("prevents outsiders from granting themselves admin roles or sending ETH", async () => {
+      const { voteChain, outsider } = await loadFixture(deployFixture);
+      const adminRole = await voteChain.ELECTION_ADMIN_ROLE();
+
+      await expect(voteChain.connect(outsider).grantRole(adminRole, outsider.address)).to.be.revertedWithCustomError(
+        voteChain,
+        "AccessControlUnauthorizedAccount"
+      );
+
+      await expect(
+        outsider.sendTransaction({ to: await voteChain.getAddress(), value: ethers.parseEther("1") })
+      ).to.be.reverted;
+    });
+  });
 });
 
 /** Deterministic non-zero addresses for batch-size tests. */

@@ -202,11 +202,14 @@ function AdminElectionDetail({ electionId }: { electionId: bigint | null }) {
           {data.candidateCount < 2n && (
             <Card className="border-amber-200 bg-amber-50/60">
               <div className="flex items-start gap-3">
-                <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
+                <ShieldAlert
+                  className="mt-0.5 h-5 w-5 shrink-0 text-amber-700"
+                  aria-hidden="true"
+                />
                 <p className="text-sm text-amber-900">
                   This election has {data.candidateCount.toString()} candidate
-                  {data.candidateCount === 1n ? '' : 's'}. Voting reverts with ElectionNotReady until
-                  at least 2 are registered.
+                  {data.candidateCount === 1n ? '' : 's'}. Voting reverts with ElectionNotReady
+                  until at least 2 are registered.
                 </p>
               </div>
             </Card>

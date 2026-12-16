@@ -26,7 +26,10 @@ export function HomeStats({ elections }: { elections: ReadState<Election[]> }) {
   ];
 
   return (
-    <dl aria-busy={elections.isLoading && elections.data === null} className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <dl
+      aria-busy={elections.isLoading && elections.data === null}
+      className="grid grid-cols-1 gap-4 sm:grid-cols-3"
+    >
       {items.map((item) => (
         <Card key={item.label} className="flex items-center gap-4">
           <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">

@@ -21,7 +21,7 @@ export type ScheduleErrors = Partial<Record<ScheduleField | 'range', string>>;
 export function toUnixSeconds(value: string): bigint | null {
   if (!value) return null;
   const milliseconds = new Date(value).getTime();
-  if (!Number.isFinite(milliseconds)) return null;
+  if (!Number.isFinite(milliseconds) || milliseconds < 0) return null;
   return BigInt(Math.floor(milliseconds / 1000));
 }
 
@@ -86,7 +86,8 @@ export function validateSchedule(
   if (start === null) {
     errors.startTime = 'Choose when voting opens.';
   } else if (start < nowSeconds + BigInt(START_BUFFER_SECONDS)) {
-    errors.startTime = 'Voting must start at least 2 minutes from now, so the transaction has time to confirm.';
+    errors.startTime =
+      'Voting must start at least 2 minutes from now, so the transaction has time to confirm.';
   }
 
   if (end === null) {

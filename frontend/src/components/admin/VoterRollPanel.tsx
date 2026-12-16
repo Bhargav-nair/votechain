@@ -118,12 +118,7 @@ export function VoterRollPanel({
       />
 
       <div className="flex flex-col gap-4">
-        <VoterImportField
-          value={text}
-          onChange={setText}
-          existing={voters}
-          disabled={busy}
-        />
+        <VoterImportField value={text} onChange={setText} existing={voters} disabled={busy} />
 
         {parsed.valid.length > 0 && voters.length + parsed.valid.length < 2 && (
           <p className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
@@ -140,7 +135,10 @@ export function VoterRollPanel({
               disabled={batches.length === 0}
               leftIcon={<UserPlus className="h-5 w-5" aria-hidden="true" />}
             >
-              Register {parsed.valid.length > 0 ? `${parsed.valid.length} voter${parsed.valid.length === 1 ? '' : 's'}` : 'voters'}
+              Register{' '}
+              {parsed.valid.length > 0
+                ? `${parsed.valid.length} voter${parsed.valid.length === 1 ? '' : 's'}`
+                : 'voters'}
             </Button>
             {batch && (
               <span className="text-sm text-slate-600">

@@ -15,10 +15,7 @@ export default function HomePage() {
   return (
     <div className="flex flex-col gap-10">
       <section className="relative isolate overflow-hidden rounded-2xl border border-slate-200 bg-white px-6 py-10 shadow-sm sm:px-10 sm:py-14">
-        <div
-          aria-hidden="true"
-          className="hero-orb -top-24 -right-16 h-72 w-72 bg-indigo-400/30"
-        />
+        <div aria-hidden="true" className="hero-orb -top-24 -right-16 h-72 w-72 bg-indigo-400/30" />
         <div
           aria-hidden="true"
           className="hero-orb hero-orb--delayed -bottom-28 left-1/3 h-72 w-72 bg-violet-400/25"

@@ -160,7 +160,10 @@ const STACK = [
   ['Frontend', 'Next.js 16 App Router, React 19, TypeScript strict, Tailwind CSS 4, ethers v6'],
   ['UI', 'lucide-react icons, WCAG AA contrast, keyboard-first dialogs'],
   ['Wallet', 'MetaMask through window.ethereum (EIP-1193), chainId 31337 or 11155111'],
-  ['Backend', 'None. Every read goes to a JSON-RPC endpoint and every write is signed in the wallet'],
+  [
+    'Backend',
+    'None. Every read goes to a JSON-RPC endpoint and every write is signed in the wallet',
+  ],
 ];
 
 export default function AboutPage() {
@@ -178,9 +181,9 @@ export default function AboutPage() {
         </h1>
         <p className="max-w-3xl text-slate-600">
           {APP_NAME} is a voting system for student councils, faculty bodies and co-operatives where
-          the rules of the election live in a smart contract rather than in a database. The
-          contract decides who may vote, when, and how many times. This page explains what that
-          buys you, and what it does not.
+          the rules of the election live in a smart contract rather than in a database. The contract
+          decides who may vote, when, and how many times. This page explains what that buys you, and
+          what it does not.
         </p>
       </header>
 
@@ -276,16 +279,20 @@ export default function AboutPage() {
               point.
             </p>
             <p>
-              <span className="font-medium text-slate-900">Sealed ballots hide the link, not the
-              voter.</span> During voting only a commitment hash is stored. At reveal, the
-              transaction publishes the choice and ties it to the revealing wallet. The contract
-              cannot tell whether the person behind that wallet was pressured.
+              <span className="font-medium text-slate-900">
+                Sealed ballots hide the link, not the voter.
+              </span>{' '}
+              During voting only a commitment hash is stored. At reveal, the transaction publishes
+              the choice and ties it to the revealing wallet. The contract cannot tell whether the
+              person behind that wallet was pressured.
             </p>
             <p>
-              <span className="font-medium text-slate-900">Identity data never leaves the
-              institution.</span> Names, student numbers and documents are checked off-chain by the
-              administrator. The chain stores addresses, candidate names and the optional candidate
-              details line, and nothing else.
+              <span className="font-medium text-slate-900">
+                Identity data never leaves the institution.
+              </span>{' '}
+              Names, student numbers and documents are checked off-chain by the administrator. The
+              chain stores addresses, candidate names and the optional candidate details line, and
+              nothing else.
             </p>
           </div>
         </Card>

@@ -46,7 +46,11 @@ export function CancelElectionPanel({ election }: { election: Election }) {
         description="Cancellation is permanent. Voting, committing, revealing and results all become impossible, and the election shows as Cancelled everywhere."
       />
 
-      <Button variant="danger" onClick={() => setOpen(true)} leftIcon={<Ban className="h-5 w-5" aria-hidden="true" />}>
+      <Button
+        variant="danger"
+        onClick={() => setOpen(true)}
+        leftIcon={<Ban className="h-5 w-5" aria-hidden="true" />}
+      >
         Cancel election
       </Button>
 
@@ -84,9 +88,7 @@ export function CancelElectionPanel({ election }: { election: Election }) {
             disabled={tx.isBusy}
             onChange={(event) => setConfirmation(event.target.value)}
             error={
-              confirmation.length > 0 && !matches
-                ? 'The title does not match exactly.'
-                : undefined
+              confirmation.length > 0 && !matches ? 'The title does not match exactly.' : undefined
             }
           />
 

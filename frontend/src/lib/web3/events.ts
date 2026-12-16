@@ -40,7 +40,9 @@ function topicFor(type: ActivityEventType): string {
 
   const fragment = getContractInterface().getEvent(type);
   if (!fragment) {
-    throw new Error(`The VoteChain ABI has no "${type}" event. Deploy the contract to regenerate it.`);
+    throw new Error(
+      `The VoteChain ABI has no "${type}" event. Deploy the contract to regenerate it.`,
+    );
   }
 
   topicCache.set(type, fragment.topicHash);

@@ -55,7 +55,9 @@ export function getChainInfo(chainId: number | null | undefined): ChainInfo | nu
 
 /** Chain used for read-only browsing before a wallet is connected. */
 export function getDefaultChainId(): SupportedChainId {
-  const raw = Number(process.env.NEXT_PUBLIC_DEFAULT_CHAIN_ID ?? LOCAL_CHAIN_ID);
+  const raw = Number(
+    process.env.NEXT_PUBLIC_CHAIN_ID ?? process.env.NEXT_PUBLIC_DEFAULT_CHAIN_ID ?? LOCAL_CHAIN_ID,
+  );
   return isSupportedChain(raw) ? raw : LOCAL_CHAIN_ID;
 }
 

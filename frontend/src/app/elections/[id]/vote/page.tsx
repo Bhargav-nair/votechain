@@ -174,7 +174,11 @@ export default function VotePage({ params }: { params: Promise<{ id: string }> }
             </dl>
             <Link
               href={`/elections/${data.id}`}
-              className={buttonClassName({ variant: 'secondary', fullWidth: true, className: 'mt-4' })}
+              className={buttonClassName({
+                variant: 'secondary',
+                fullWidth: true,
+                className: 'mt-4',
+              })}
             >
               Election details
             </Link>
@@ -226,7 +230,7 @@ function VotingLinkCard({ electionId }: { electionId: bigint }) {
       <p className="mb-3 text-sm text-slate-600">
         Send this link to the voters of this election. It opens this ballot directly.
       </p>
-      <p className="mb-3 break-all rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-xs text-slate-700">
+      <p className="mb-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-xs break-all text-slate-700">
         {href}
       </p>
       <Button

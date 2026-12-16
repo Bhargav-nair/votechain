@@ -88,7 +88,11 @@ export function AdminGuard({ children }: { children: ReactNode }) {
         title="Wrong network"
         description={`Administration runs on ${CHAIN_NAME}. Switch your wallet to continue; browsing stays available on the current network.`}
         action={
-          <Button variant="secondary" onClick={() => void switchNetwork()} loading={pending === 'network'}>
+          <Button
+            variant="secondary"
+            onClick={() => void switchNetwork()}
+            loading={pending === 'network'}
+          >
             Switch to {CHAIN_NAME}
           </Button>
         }

@@ -51,10 +51,13 @@ export function CandidatesPanel({
   }, [rows, existingNames]);
 
   const filled = rows.filter((row) => row.name.trim().length > 0);
+  const activeErrors = rows
+    .filter((row) => row.name.trim().length > 0 || row.info.trim().length > 0)
+    .map((row) => errors[rows.indexOf(row)] ?? {});
   const canSubmit =
     filled.length > 0 &&
     filled.length <= remaining &&
-    candidateRowsValid(errors.slice(0, filled.length)) &&
+    candidateRowsValid(activeErrors) &&
     !tx.isBusy;
 
   const submit = async () => {
@@ -66,12 +69,9 @@ export function CandidatesPanel({
     const names = filled.map((row) => row.name.trim());
     const infos = filled.map((row) => row.info.trim());
 
-    const receipt = await tx.run(
-      (contract) => contract.addCandidates(electionId, names, infos),
-      {
-        successMessage: `${names.length} candidate${names.length === 1 ? '' : 's'} added`,
-      },
-    );
+    const receipt = await tx.run((contract) => contract.addCandidates(electionId, names, infos), {
+      successMessage: `${names.length} candidate${names.length === 1 ? '' : 's'} added`,
+    });
 
     if (receipt) {
       setRows([newCandidateRow()]);
@@ -82,7 +82,10 @@ export function CandidatesPanel({
   if (remaining <= 0) {
     return (
       <Card>
-        <CardHeader title="Candidates" description={`${candidates.length} of ${MAX_CANDIDATES} slots used`} />
+        <CardHeader
+          title="Candidates"
+          description={`${candidates.length} of ${MAX_CANDIDATES} slots used`}
+        />
         <p className="text-sm text-slate-600">
           This election has reached the contract limit of {MAX_CANDIDATES} candidates. No more can
           be added.
@@ -140,7 +143,10 @@ export function CandidatesPanel({
       <div className="mt-4 flex flex-col gap-3">
         <div>
           <Button onClick={() => void submit()} loading={tx.isBusy} disabled={filled.length === 0}>
-            Add {filled.length === 0 ? 'candidate' : `${filled.length} candidate${filled.length === 1 ? '' : 's'}`}
+            Add{' '}
+            {filled.length === 0
+              ? 'candidate'
+              : `${filled.length} candidate${filled.length === 1 ? '' : 's'}`}
           </Button>
         </div>
         <TxStatus state={tx.state} hash={tx.hash} error={tx.error} />

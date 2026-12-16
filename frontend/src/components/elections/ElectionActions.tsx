@@ -43,8 +43,10 @@ export function ElectionActions({
   });
 
   const sealed = election.ballotMode === BallotMode.Sealed;
+  const hasEnoughCandidates = candidates.length >= 2;
   const canSelect =
     phase === Phase.Voting &&
+    hasEnoughCandidates &&
     eligibility === 'eligible' &&
     wallet.isConnected &&
     wallet.isCorrectNetwork;
@@ -101,6 +103,12 @@ export function ElectionActions({
         </p>
       )}
 
+      {phase === Phase.Voting && !hasEnoughCandidates && (
+        <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+          This election has fewer than 2 candidates, so voting cannot take place.
+        </p>
+      )}
+
       {eligibility === 'disconnected' && phase === Phase.Voting && wallet.hasMetaMask && (
         <Button onClick={() => void connect()} loading={wallet.isConnecting} fullWidth>
           Connect wallet to vote
@@ -109,6 +117,7 @@ export function ElectionActions({
 
       {canSelect && !sealed && (
         <VotePanel
+          key={`${wallet.account ?? 'none'}:${election.id}`}
           election={election}
           candidates={candidates}
           selectedId={selectedId}
@@ -118,6 +127,7 @@ export function ElectionActions({
 
       {canSelect && sealed && (
         <SealedVotePanel
+          key={`${wallet.account ?? 'none'}:${election.id}`}
           election={election}
           candidates={candidates}
           selectedId={selectedId}

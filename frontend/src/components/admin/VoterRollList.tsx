@@ -102,7 +102,11 @@ export function VoterRollList({
         locked={tx.isBusy}
         footer={
           <>
-            <Button variant="secondary" onClick={() => setPendingRemoval(null)} disabled={tx.isBusy}>
+            <Button
+              variant="secondary"
+              onClick={() => setPendingRemoval(null)}
+              disabled={tx.isBusy}
+            >
               Cancel
             </Button>
             <Button variant="danger" onClick={() => void confirmRemoval()} loading={tx.isBusy}>

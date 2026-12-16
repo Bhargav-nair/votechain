@@ -6,11 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { TxStatus } from '@/components/tx/TxStatus';
 import { useToast } from '@/components/ui/Toast';
 import { useTransaction } from '@/hooks/useTransaction';
-import {
-  computeCommitment,
-  parseReceiptFile,
-  type VoteReceipt,
-} from '@/lib/web3/commitment';
+import { computeCommitment, parseReceiptFile, type VoteReceipt } from '@/lib/web3/commitment';
 import { CHAIN_ID, CONTRACT_ADDRESS } from '@/lib/config';
 import type { Candidate, Election } from '@/types/votechain';
 
@@ -135,7 +131,9 @@ function RevealPanelState({
     <div className="flex flex-col gap-4">
       <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
         <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-        <span>Votes that are not revealed are not counted. Reveal before the reveal window closes.</span>
+        <span>
+          Votes that are not revealed are not counted. Reveal before the reveal window closes.
+        </span>
       </div>
 
       {receipt ? (

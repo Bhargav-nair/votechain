@@ -167,7 +167,8 @@ export function CreateElectionWizard() {
   const transactions = transactionCount(parsedVoters.valid.length);
   const locked = steps.length > 0;
 
-  const update = (patch: Partial<ElectionDraft>) => setDraft((current) => ({ ...current, ...patch }));
+  const update = (patch: Partial<ElectionDraft>) =>
+    setDraft((current) => ({ ...current, ...patch }));
 
   const updateCandidates = (rows: CandidateDraft[]) => {
     setCandidateRows(rows);
@@ -340,8 +341,8 @@ export function CreateElectionWizard() {
           Create an election
         </h1>
         <p className="text-slate-600">
-          Five steps, then {transactions} transaction{transactions === 1 ? '' : 's'} on{' '}
-          {CHAIN_NAME}. Every step has to be confirmed before voting opens.
+          Five steps, then {transactions} transaction{transactions === 1 ? '' : 's'} on {CHAIN_NAME}
+          . Every step has to be confirmed before voting opens.
         </p>
       </header>
 
@@ -350,10 +351,7 @@ export function CreateElectionWizard() {
       </Card>
 
       <Card>
-        <CardHeader
-          title={STEPS[step]?.label ?? 'Review'}
-          description={STEPS[step]?.description}
-        />
+        <CardHeader title={STEPS[step]?.label ?? 'Review'} description={STEPS[step]?.description} />
 
         {step === 0 && (
           <DetailsStep
@@ -379,8 +377,8 @@ export function CreateElectionWizard() {
         {step === 2 && (
           <div className="flex flex-col gap-4">
             <p className="text-sm text-slate-600">
-              Add between 2 and {MAX_CANDIDATES} candidates. Names must be unique and are limited
-              to 64 bytes; the details line is optional and limited to 200 bytes.
+              Add between 2 and {MAX_CANDIDATES} candidates. Names must be unique and are limited to
+              64 bytes; the details line is optional and limited to 200 bytes.
             </p>
             <CandidateFieldList
               rows={candidateRows}
@@ -463,7 +461,7 @@ export function CreateElectionWizard() {
             <Button
               onClick={submit}
               loading={running}
-              disabled={locked && !failedIndex}
+              disabled={running || (locked && failedIndex === null)}
               leftIcon={<ShieldCheck className="h-5 w-5" aria-hidden="true" />}
             >
               {failedIndex === null
@@ -473,8 +471,8 @@ export function CreateElectionWizard() {
           )}
           {step === STEPS.length - 1 && failedIndex === null && (
             <p className="text-xs text-slate-500 sm:text-right">
-              You will sign {transactions} transaction{transactions === 1 ? '' : 's'} in
-              MetaMask, one after another.
+              You will sign {transactions} transaction{transactions === 1 ? '' : 's'} in MetaMask,
+              one after another.
             </p>
           )}
         </div>
@@ -598,8 +596,14 @@ function ReviewStep({
       <dl className="grid gap-3 sm:grid-cols-2">
         <SummaryRow label="Title" value={draft.title.trim() || '—'} />
         <SummaryRow label="Ballot mode" value={sealed ? 'Sealed (commit-reveal)' : 'Open'} />
-        <SummaryRow label="Voting opens" value={draft.startTime ? formatDateTime(start ?? 0n) : '—'} />
-        <SummaryRow label="Voting closes" value={draft.endTime ? formatDateTime(toUnixSeconds(draft.endTime) ?? 0n) : '—'} />
+        <SummaryRow
+          label="Voting opens"
+          value={draft.startTime ? formatDateTime(start ?? 0n) : '—'}
+        />
+        <SummaryRow
+          label="Voting closes"
+          value={draft.endTime ? formatDateTime(toUnixSeconds(draft.endTime) ?? 0n) : '—'}
+        />
         {sealed && (
           <SummaryRow
             label="Reveal closes"
@@ -640,9 +644,9 @@ function ReviewStep({
           {transactions} transaction{transactions === 1 ? '' : 's'} required
         </p>
         <p className="mt-1 text-sm text-slate-600">
-          1 to create the election, 1 to add {draft.candidates.length} candidates, and{' '}
-          {batches} to register {voters.length} voter{voters.length === 1 ? '' : 's'} in batches of up
-          to {MAX_VOTERS_PER_BATCH}.
+          1 to create the election, 1 to add {draft.candidates.length} candidates, and {batches} to
+          register {voters.length} voter{voters.length === 1 ? '' : 's'} in batches of up to{' '}
+          {MAX_VOTERS_PER_BATCH}.
         </p>
       </div>
 
@@ -651,14 +655,19 @@ function ReviewStep({
         <span>
           Every step has to finish before voting opens
           {start !== null ? ` (${formatDateTime(start)})` : ''}. The contract locks the candidate
-          list and the voter roll as soon as the start time passes, so a step that is confirmed
-          late reverts with WrongPhase.
+          list and the voter roll as soon as the start time passes, so a step that is confirmed late
+          reverts with WrongPhase.
         </span>
       </p>
 
       {missingEvent && (
-        <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
-          <p className="font-medium">The election was created, but its id was not in the receipt.</p>
+        <div
+          role="alert"
+          className="rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"
+        >
+          <p className="font-medium">
+            The election was created, but its id was not in the receipt.
+          </p>
           <p className="mt-1">
             Check the{' '}
             <Link href="/admin" className="underline underline-offset-2">

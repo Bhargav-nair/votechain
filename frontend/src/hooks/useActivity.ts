@@ -74,10 +74,7 @@ export function useActivity(electionId: bigint | null = null): ReadState<Activit
   return usePolledRead<ActivityEvent[]>(key, fetcher);
 }
 
-function toActivityEvent(
-  log: DecodedLog,
-  timestamps: Map<number, number | null>,
-): ActivityEvent {
+function toActivityEvent(log: DecodedLog, timestamps: Map<number, number | null>): ActivityEvent {
   const actor =
     log.type === 'ElectionCreated' ? asAddress(log.args.creator) : asAddress(log.args.voter);
 

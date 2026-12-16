@@ -86,7 +86,9 @@ export function VoterImportField({
         disabled={disabled}
         onChange={(event) => onChange(event.target.value)}
         hint={hint}
-        placeholder={'0x8ba1f109551bD432803012645Ac136ddd64DBA72\n0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC'}
+        placeholder={
+          '0x8ba1f109551bD432803012645Ac136ddd64DBA72\n0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC'
+        }
       />
 
       <div className="flex flex-wrap items-center gap-3">
@@ -136,14 +138,19 @@ export function VoterImportField({
         </Badge>
         {batches > 0 && (
           <span className="text-xs text-slate-600">
-            {batches} transaction{batches === 1 ? '' : 's'} of up to {MAX_VOTERS_PER_BATCH} addresses
+            {batches} transaction{batches === 1 ? '' : 's'} of up to {MAX_VOTERS_PER_BATCH}{' '}
+            addresses
           </span>
         )}
       </div>
 
       {parsed.truncated && (
-        <p role="alert" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-          This input is too long, so only its start was read. Split the list and add the rest separately.
+        <p
+          role="alert"
+          className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"
+        >
+          This input is too long, so only its start was read. Split the list and add the rest
+          separately.
         </p>
       )}
 

@@ -74,6 +74,14 @@ function collectMessages(err: unknown): string {
     .toLowerCase();
 }
 
+/** True when the error represents an expected VoteChain contract custom error revert. */
+export function isInvalidElectionError(err: unknown): boolean {
+  const name = findErrorName(err);
+  if (name === 'InvalidElection') return true;
+  // Some stripped RPC nodes drop custom error bytes and surface a bare CALL_EXCEPTION.
+  return name === null && prop(err, 'code') === 'CALL_EXCEPTION';
+}
+
 /** Turns anything thrown by ethers, MetaMask or an RPC node into plain English. */
 export function decodeError(err: unknown): string {
   if (err === null || err === undefined) return 'Something went wrong. Please try again.';

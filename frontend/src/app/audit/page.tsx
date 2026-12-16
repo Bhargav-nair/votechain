@@ -86,8 +86,8 @@ export default function AuditPage() {
           Audit trail
         </h1>
         <p className="max-w-3xl text-slate-600">
-          Every election, registration, candidacy and ballot the contract has emitted, newest
-          first. This page reads logs only: no wallet, no signing, nothing to install.
+          Every election, registration, candidacy and ballot the contract has emitted, newest first.
+          This page reads logs only: no wallet, no signing, nothing to install.
         </p>
       </header>
 
@@ -127,7 +127,9 @@ export default function AuditPage() {
             <ShieldQuestion className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <h2 className="text-base font-semibold text-slate-900">What this page can and cannot see</h2>
+            <h2 className="text-base font-semibold text-slate-900">
+              What this page can and cannot see
+            </h2>
             <ul className="mt-2 flex flex-col gap-2 text-sm text-slate-700">
               <li className="flex items-start gap-2">
                 <Eye className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
@@ -140,9 +142,9 @@ export default function AuditPage() {
               <li className="flex items-start gap-2">
                 <Eye className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
                 <span>
-                  In a <span className="font-medium">Sealed</span> election only a commitment hash is
-                  written while voting runs. The choice becomes public when the voter reveals it, and
-                  ballots that are never revealed are never counted.
+                  In a <span className="font-medium">Sealed</span> election only a commitment hash
+                  is written while voting runs. The choice becomes public when the voter reveals it,
+                  and ballots that are never revealed are never counted.
                 </span>
               </li>
               <li className="flex items-start gap-2">

@@ -18,16 +18,19 @@ export function VoterLookup({ elections }: { elections: Election[] }) {
   const [electionInput, setElectionInput] = useState('');
   const [addressInput, setAddressInput] = useState('');
 
-  const electionId = /^\d{1,18}$/.test(electionInput.trim()) && Number(electionInput) > 0
-    ? BigInt(electionInput.trim())
-    : null;
+  const electionId =
+    /^\d{1,18}$/.test(electionInput.trim()) && Number(electionInput) > 0
+      ? BigInt(electionInput.trim())
+      : null;
 
   const trimmedAddress = addressInput.trim();
-  const account = trimmedAddress.length > 0 && isAddress(trimmedAddress) ? getAddress(trimmedAddress) : null;
+  const account =
+    trimmedAddress.length > 0 && isAddress(trimmedAddress) ? getAddress(trimmedAddress) : null;
 
   const status = useVoterStatus(electionId, account);
 
-  const election = electionId === null ? null : (elections.find((item) => item.id === electionId) ?? null);
+  const election =
+    electionId === null ? null : (elections.find((item) => item.id === electionId) ?? null);
   const sealed = election?.ballotMode === BallotMode.Sealed;
 
   const addressError =
@@ -47,7 +50,9 @@ export function VoterLookup({ elections }: { elections: Election[] }) {
           value={electionInput}
           onChange={(event) => setElectionInput(event.target.value)}
           placeholder="1"
-          hint={election ? `#${election.id.toString()} ${election.title}` : 'Election ids start at 1.'}
+          hint={
+            election ? `#${election.id.toString()} ${election.title}` : 'Election ids start at 1.'
+          }
         />
 
         <Input
@@ -92,10 +97,7 @@ export function VoterLookup({ elections }: { elections: Election[] }) {
         ) : (
           <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge
-                tone={status.data?.registered ? 'emerald' : 'slate'}
-                dot
-              >
+              <Badge tone={status.data?.registered ? 'emerald' : 'slate'} dot>
                 {status.data?.registered ? 'On the voter roll' : 'Not on the voter roll'}
               </Badge>
               {status.data?.registered && !status.data.revealed && (

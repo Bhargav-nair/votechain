@@ -1,12 +1,15 @@
 'use client';
 
 import { useCallback } from 'react';
+import { syncChainClock } from '@/lib/clock';
 import {
   getReadContract,
   isEmptyElection,
   parseElection,
   type RawElection,
 } from '@/lib/web3/contract';
+import { isInvalidElectionError } from '@/lib/web3/errors';
+import { getReadProvider } from '@/lib/web3/provider';
 import { usePolledRead } from '@/hooks/usePolledRead';
 import type { Election, ReadState } from '@/types/votechain';
 
@@ -24,14 +27,21 @@ export function useElection(electionId: bigint | null): ReadState<Election | nul
   const key = electionId === null ? 'election:none' : `election:${electionId}`;
 
   const fetcher = useCallback(async (): Promise<Election | null> => {
-    if (electionId === null) return null;
+    if (electionId === null || electionId <= 0n) return null;
     const contract = getReadContract();
     try {
-      const election = parseElection((await contract.getElection(electionId)) as RawElection);
+      const [rawElection, latestBlock] = await Promise.all([
+        contract.getElection(electionId) as Promise<RawElection>,
+        getReadProvider()
+          .getBlock('latest')
+          .catch(() => null),
+      ]);
+      if (latestBlock) syncChainClock(Number(latestBlock.timestamp));
+      const election = parseElection(rawElection);
       return isEmptyElection(election) ? null : election;
-    } catch {
-      // The contract reverts with InvalidElection for unknown ids. Treat as not found.
-      return null;
+    } catch (err) {
+      if (isInvalidElectionError(err)) return null;
+      throw err;
     }
   }, [electionId]);
 

@@ -75,7 +75,8 @@ export function ActivityFeed({
   const pageCount = Math.max(1, Math.ceil(events.length / ACTIVITY_PAGE_SIZE));
   const current = Math.min(page, pageCount - 1);
   const visible = useMemo(
-    () => events.slice(current * ACTIVITY_PAGE_SIZE, current * ACTIVITY_PAGE_SIZE + ACTIVITY_PAGE_SIZE),
+    () =>
+      events.slice(current * ACTIVITY_PAGE_SIZE, current * ACTIVITY_PAGE_SIZE + ACTIVITY_PAGE_SIZE),
     [events, current],
   );
 

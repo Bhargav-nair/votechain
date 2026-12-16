@@ -647,10 +647,10 @@ contract VoteChain is AccessControl {
         view
     {
         if (startTime <= block.timestamp) revert InvalidTimes();
-        if (endTime < startTime + MIN_VOTING_WINDOW) revert InvalidTimes();
+        if (endTime < startTime || endTime - startTime < MIN_VOTING_WINDOW) revert InvalidTimes();
 
         if (ballotMode == BallotMode.Sealed) {
-            if (revealEndTime < endTime + MIN_REVEAL_WINDOW) revert InvalidTimes();
+            if (revealEndTime < endTime || revealEndTime - endTime < MIN_REVEAL_WINDOW) revert InvalidTimes();
         } else if (revealEndTime != 0) {
             revert InvalidTimes();
         }

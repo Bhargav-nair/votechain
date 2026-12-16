@@ -147,8 +147,8 @@ export function SealedVotePanel({
           {!receipt && (
             <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
               The receipt downloads before you sign. It is not stored in this browser, so keep the
-              file. You must reveal during the reveal phase. Votes that are not revealed
-              are not counted.
+              file. You must reveal during the reveal phase. Votes that are not revealed are not
+              counted.
             </div>
           )}
 

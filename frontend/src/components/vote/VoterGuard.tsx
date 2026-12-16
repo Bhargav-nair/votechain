@@ -20,13 +20,7 @@ import { CHAIN_NAME, IS_DEPLOYED } from '@/lib/config';
  * contract, which rejects `vote` and `commitVote` from any wallet that is not registered,
  * whatever route it came through.
  */
-export function VoterGuard({
-  electionId,
-  children,
-}: {
-  electionId: bigint;
-  children: ReactNode;
-}) {
+export function VoterGuard({ electionId, children }: { electionId: bigint; children: ReactNode }) {
   const wallet = useWallet();
   const toast = useToast();
   const status = useVoterStatus(electionId, wallet.account);

@@ -31,9 +31,7 @@ export function NoMetaMaskNotice({
         </span>
         <div>
           <p className="text-sm font-medium text-slate-900">{copy.title}</p>
-          {!compact && (
-            <p className="mt-0.5 text-sm text-slate-600">{copy.description}</p>
-          )}
+          {!compact && <p className="mt-0.5 text-sm text-slate-600">{copy.description}</p>}
         </div>
       </div>
       <a
