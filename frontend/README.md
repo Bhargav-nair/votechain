@@ -106,8 +106,9 @@ The commitment matches the contract:
 keccak256(abi.encode(uint256 electionId, uint256 candidateId, bytes32 salt, address voter))
 ```
 
-Before `commitVote` is sent, a receipt is saved in localStorage under
-`votechain:receipt:{chainId}:{contract}:{account}:{electionId}`. Download it: unrevealed votes are not counted.
+Before `commitVote` is sent, the app downloads a JSON receipt containing the election id, candidate id,
+salt, voter, commitment, chain id and contract address. The salt is never written to browser storage,
+so the downloaded file is the only copy. Keep it: votes that are not revealed are not counted.
 
 ## Not included here
 

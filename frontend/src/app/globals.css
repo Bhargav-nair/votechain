@@ -30,6 +30,63 @@ select {
   color: var(--color-indigo-950);
 }
 
+/* Entrance animation: fade and rise. Stagger with an inline animationDelay. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise-in 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Cards lift slightly on hover and respond to keyboard focus within. */
+.card-interactive {
+  transition:
+    transform 200ms ease-out,
+    box-shadow 200ms ease-out,
+    border-color 200ms ease-out;
+}
+
+.card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-indigo-200);
+  box-shadow: 0 12px 24px -12px rgb(79 70 229 / 0.25);
+}
+
+.card-interactive:focus-within {
+  border-color: var(--color-indigo-200);
+}
+
+/* Soft decorative orbs for hero sections. */
+@keyframes orb-float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(18px, -14px) scale(1.06);
+  }
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(64px);
+  pointer-events: none;
+  animation: orb-float 14s ease-in-out infinite;
+}
+
+.hero-orb--delayed {
+  animation-delay: -6s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -38,5 +95,9 @@ select {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+
+  .card-interactive:hover {
+    transform: none;
   }
 }

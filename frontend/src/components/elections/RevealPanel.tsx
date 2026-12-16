@@ -8,7 +8,6 @@ import { useToast } from '@/components/ui/Toast';
 import { useTransaction } from '@/hooks/useTransaction';
 import {
   computeCommitment,
-  loadReceipt,
   parseReceiptFile,
   type VoteReceipt,
 } from '@/lib/web3/commitment';
@@ -51,9 +50,8 @@ function RevealPanelState({
 }) {
   const toast = useToast();
   const tx = useTransaction();
-  const [receipt, setReceipt] = useState<VoteReceipt | null>(() =>
-    CONTRACT_ADDRESS ? loadReceipt(CHAIN_ID, CONTRACT_ADDRESS, account, election.id) : null,
-  );
+  // Receipts are never read from browser storage. The voter uploads the file they saved at commit time.
+  const [receipt, setReceipt] = useState<VoteReceipt | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -137,7 +135,7 @@ function RevealPanelState({
     <div className="flex flex-col gap-4">
       <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
         <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-        <span>Unrevealed votes are not counted. Reveal before the reveal window closes.</span>
+        <span>Votes that are not revealed are not counted. Reveal before the reveal window closes.</span>
       </div>
 
       {receipt ? (
@@ -158,8 +156,7 @@ function RevealPanelState({
         </div>
       ) : (
         <div className="rounded-xl border border-dashed border-slate-300 bg-white p-4 text-sm text-slate-600">
-          No receipt was found in this browser. Upload the JSON receipt downloaded when you
-          committed.
+          No receipt loaded. Upload the JSON receipt downloaded when you committed.
         </div>
       )}
 

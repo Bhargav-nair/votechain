@@ -141,6 +141,12 @@ export function VoterImportField({
         )}
       </div>
 
+      {parsed.truncated && (
+        <p role="alert" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+          This input is too long, so only its start was read. Split the list and add the rest separately.
+        </p>
+      )}
+
       {parsed.invalid.length > 0 && (
         <div className="rounded-lg border border-rose-200 bg-rose-50 p-3">
           <p className="text-sm font-medium text-rose-800">

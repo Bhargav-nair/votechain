@@ -70,9 +70,13 @@ export default function ResultsIndexPage() {
         />
       ) : (
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {ended.map(({ election, phase }) => (
-            <li key={election.id.toString()}>
-              <Card padded={false} className="h-full transition-shadow hover:shadow-md">
+          {ended.map(({ election, phase }, index) => (
+            <li
+              key={election.id.toString()}
+              className="animate-rise"
+              style={{ animationDelay: `${index * 80}ms` }}
+            >
+              <Card padded={false} className="card-interactive group h-full">
                 <Link
                   href={`/elections/${election.id}/results`}
                   className="flex h-full flex-col rounded-xl p-6 focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:outline-none"
@@ -93,7 +97,7 @@ export default function ResultsIndexPage() {
 
                   <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-sm">
                     <span className="text-slate-600">Ended {formatDateTime(election.endTime)}</span>
-                    <span className="inline-flex items-center gap-1 font-medium text-indigo-600">
+                    <span className="inline-flex items-center gap-1 font-medium text-indigo-600 transition-transform duration-200 group-hover:translate-x-1">
                       <BarChart3 className="h-4 w-4" aria-hidden="true" />
                       View
                     </span>

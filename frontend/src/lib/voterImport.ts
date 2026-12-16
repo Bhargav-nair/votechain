@@ -12,6 +12,8 @@ export interface VoterImportResult {
   invalid: InvalidAddress[];
   /** Checksummed repeats of an address that already appeared earlier in the input. */
   duplicates: string[];
+  /** True when the input was longer than the parser limit, so its end was ignored. */
+  truncated: boolean;
 }
 
 export interface CsvAddressColumn {
@@ -37,7 +39,8 @@ export function parseVoterInput(text: string): VoterImportResult {
   const duplicates: string[] = [];
   const seen = new Set<string>();
 
-  const source = text.length > MAX_INPUT_CHARS ? text.slice(0, MAX_INPUT_CHARS) : text;
+  const truncated = text.length > MAX_INPUT_CHARS;
+  const source = truncated ? text.slice(0, MAX_INPUT_CHARS) : text;
 
   source.split(/\r\n|\r|\n/).forEach((line, index) => {
     const lineNumber = index + 1;
@@ -64,7 +67,7 @@ export function parseVoterInput(text: string): VoterImportResult {
     }
   });
 
-  return { valid, invalid, duplicates };
+  return { valid, invalid, duplicates, truncated };
 }
 
 /** Splits a CSV (or a tab/semicolon separated export) into rows of raw cell values. */

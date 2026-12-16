@@ -94,7 +94,7 @@ const SECURITY = [
   {
     icon: KeyRound,
     title: 'Two roles, enforced by AccessControl',
-    body: 'DEFAULT_ADMIN_ROLE can grant and revoke roles and manage any election. ELECTION_ADMIN_ROLE is the one needed to create elections. Management calls pass only for the election creator or a Default Admin.',
+    body: 'DEFAULT_ADMIN_ROLE can grant and revoke roles and manage any election. ELECTION_ADMIN_ROLE is the one needed to create elections. Management calls pass only for a Default Admin, or for the election creator who still holds ELECTION_ADMIN_ROLE.',
   },
   {
     icon: Lock,

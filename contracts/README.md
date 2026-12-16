@@ -191,7 +191,7 @@ ethers.keccak256(
 );
 ```
 
-The voter address is part of the hash, so a commitment cannot be replayed from another wallet, and the election id is part of it, so it cannot be replayed into another election. The salt must be stored client-side (localStorage) until the reveal window; a lost salt means a lost ballot, because `totalCommits` counts the commitment but only revealed ballots reach `totalVotes`.
+The voter address is part of the hash, so a commitment cannot be replayed from another wallet, and the election id is part of it, so it cannot be replayed into another election. The salt must be kept by the voter until the reveal window. The frontend downloads it as a receipt file and does not store it in the browser. A lost salt means a lost ballot, because `totalCommits` counts the commitment but only revealed ballots reach `totalVotes`.
 
 ## Privacy model
 

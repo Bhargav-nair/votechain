@@ -233,8 +233,10 @@ contract VoteChain is AccessControl {
 
     /// @dev Reverts {NotAuthorized} unless the caller created the election or is a global admin.
     modifier onlyCreatorOrAdmin(uint256 electionId) {
-        if (msg.sender != _elections[electionId].creator && !hasRole(DEFAULT_ADMIN_ROLE, msg.sender)) {
-            revert NotAuthorized();
+        if (!hasRole(DEFAULT_ADMIN_ROLE, msg.sender)) {
+            if (msg.sender != _elections[electionId].creator || !hasRole(ELECTION_ADMIN_ROLE, msg.sender)) {
+                revert NotAuthorized();
+            }
         }
         _;
     }

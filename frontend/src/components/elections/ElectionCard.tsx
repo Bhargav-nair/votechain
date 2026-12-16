@@ -19,7 +19,7 @@ export function ElectionCard({ election, phase }: { election: Election; phase: P
   const boundary = nextPhaseBoundary(election, phase);
 
   return (
-    <Card padded={false} className="flex h-full flex-col transition-shadow hover:shadow-md">
+    <Card padded={false} className="card-interactive flex h-full flex-col">
       <Link
         href={`/elections/${election.id}`}
         className="flex flex-1 flex-col rounded-xl p-6 focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:outline-none"

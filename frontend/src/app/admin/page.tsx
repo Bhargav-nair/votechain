@@ -32,15 +32,16 @@ function AdminDashboard() {
     const all = elections.data ?? [];
     const account = wallet.account?.toLowerCase() ?? null;
 
-    const visible = wallet.isDefaultAdmin
-      ? all
-      : all.filter((election) => account !== null && election.creator.toLowerCase() === account);
+    const ownElections = wallet.isAdmin
+      ? all.filter((election) => account !== null && election.creator.toLowerCase() === account)
+      : [];
+    const visible = wallet.isDefaultAdmin ? all : ownElections;
 
     return visible.map((election) => ({
       election,
       phase: getDisplayPhase(election, now),
     }));
-  }, [elections.data, now, wallet.account, wallet.isDefaultAdmin]);
+  }, [elections.data, now, wallet.account, wallet.isAdmin, wallet.isDefaultAdmin]);
 
   return (
     <div className="flex flex-col gap-6">

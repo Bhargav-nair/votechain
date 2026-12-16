@@ -269,9 +269,9 @@ still accepts a vote only from a wallet on the approved voter list. Anyone else 
 sees "Not on the voter list" and cannot vote.
 
 **Vote (Sealed).** Switch to account 2 in the sealed election, choose a candidate and commit. The
-panel writes a receipt to `localStorage` **and** offers it as a download — keep that file. When the
-phase changes to `Reveal`, either the stored receipt or the downloaded file can be uploaded to
-reveal, and only then does the tally move.
+panel downloads a receipt before the transaction is signed. The app does not store it, so keep that
+file. When the phase changes to `Reveal`, upload the downloaded file to reveal, and only then does the
+tally move.
 
 **Check eligibility.** Switch to account 6 or 7 (not on the roll): the election page shows
 **Not registered** and the voting controls stay disabled.
@@ -514,7 +514,8 @@ npm run typecheck     # tsc --noEmit
   trusts that decision completely.
 - **Administrator trust.** The voter roll and the power to cancel rest with the admin role.
 - **Sealed mode needs a receipt.** Lose the salt and the ballot can never be revealed, so it is
-  never counted. The UI stores the receipt in `localStorage` and offers a download for this reason.
+  never counted. The UI downloads the receipt and does not keep a copy in the browser, so the file
+  is the only copy.
 - **Not a certified election system.** It exists to demonstrate an approach, not to run a binding
   ballot.
 

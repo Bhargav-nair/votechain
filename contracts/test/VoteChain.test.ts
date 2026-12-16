@@ -127,6 +127,33 @@ describe("VoteChain", () => {
         voteChain.connect(creator).createElection("T", "D", startTime, startTime + VOTING_LEN, 0, OPEN)
       ).to.be.revertedWithCustomError(voteChain, "NotAuthorized");
     });
+
+    it("stops a revoked organiser from managing an election they already created", async () => {
+      const { voteChain, deployer, creator } = await loadFixture(deployFixture);
+      const role = await voteChain.ELECTION_ADMIN_ROLE();
+
+      await voteChain.connect(deployer).grantRole(role, creator.address);
+      const startTime = (await time.latest()) + LEAD;
+      await voteChain.connect(creator).createElection("T", "D", startTime, startTime + VOTING_LEN, 0, OPEN);
+
+      // While the role is held, the creator can manage the election.
+      await expect(voteChain.connect(creator).addCandidates(1, ["A"], [""])).not.to.be.reverted;
+
+      await voteChain.connect(deployer).revokeRole(role, creator.address);
+
+      // After revocation the creator address alone is no longer enough.
+      await expect(voteChain.connect(creator).addCandidates(1, ["B"], [""])).to.be.revertedWithCustomError(
+        voteChain,
+        "NotAuthorized"
+      );
+
+      // A default admin keeps access.
+      await expect(voteChain.connect(deployer).addCandidates(1, ["B"], [""])).not.to.be.reverted;
+
+      // Re-granting the role restores the creator's access.
+      await voteChain.connect(deployer).grantRole(role, creator.address);
+      await expect(voteChain.connect(creator).addCandidates(1, ["C"], [""])).not.to.be.reverted;
+    });
   });
 
   // -------------------------------------------------------------------

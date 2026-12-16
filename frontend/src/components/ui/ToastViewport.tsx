@@ -65,7 +65,7 @@ export function ToastViewport() {
                   <a
                     href={toast.href}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="link mt-1 inline-block text-xs"
                   >
                     {toast.hrefLabel ?? 'Open'}

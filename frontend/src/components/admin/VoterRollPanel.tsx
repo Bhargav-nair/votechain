@@ -59,6 +59,8 @@ export function VoterRollPanel({
     setError(null);
     setHash(null);
 
+    let completed = 0;
+
     try {
       const signer = await wallet.getSigner();
       const contract = getWriteContract(signer);
@@ -78,6 +80,8 @@ export function VoterRollPanel({
         if (!receipt || receipt.status !== 1) {
           throw new Error('The transaction was mined but reverted.');
         }
+
+        completed += 1;
       }
 
       setState('confirmed');
@@ -90,7 +94,16 @@ export function VoterRollPanel({
       });
     } catch (err) {
       setState('failed');
-      setError(decodeError(err));
+      const reason = decodeError(err);
+      if (completed > 0) {
+        const remaining = batches.slice(completed).flat();
+        setText(remaining.join('\n'));
+        setError(
+          `${completed} of ${batches.length} batch${batches.length === 1 ? '' : 'es'} were confirmed on-chain before this failed. The remaining ${remaining.length} address${remaining.length === 1 ? '' : 'es'} stay in the box so you can retry. ${reason}`,
+        );
+      } else {
+        setError(reason);
+      }
       bump();
     } finally {
       setBatch(null);

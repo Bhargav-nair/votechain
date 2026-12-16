@@ -101,14 +101,14 @@ function AdminElectionDetail({ electionId }: { electionId: bigint | null }) {
   const data = election.data;
   const isCreator =
     wallet.account !== null && data.creator.toLowerCase() === wallet.account.toLowerCase();
-  const canManage = isCreator || wallet.isDefaultAdmin;
+  const canManage = wallet.isDefaultAdmin || (isCreator && wallet.isAdmin);
 
   if (!canManage) {
     return (
       <EmptyState
         icon={<ShieldAlert className="h-6 w-6" aria-hidden="true" />}
         title="Access restricted"
-        description={`Only the wallet that created election #${data.id.toString()} or a Default Admin can manage it.`}
+        description={`Only a Default Admin, or the wallet that created election #${data.id.toString()} while it holds ELECTION_ADMIN_ROLE, can manage it.`}
         action={
           <Link href="/admin" className={buttonClassName({ variant: 'secondary' })}>
             Back to the dashboard

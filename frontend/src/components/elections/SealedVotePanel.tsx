@@ -12,7 +12,6 @@ import {
   computeCommitment,
   downloadReceipt,
   generateSalt,
-  saveReceipt,
   type VoteReceipt,
 } from '@/lib/web3/commitment';
 import { CHAIN_ID, CONTRACT_ADDRESS } from '@/lib/config';
@@ -54,8 +53,9 @@ export function SealedVotePanel({
         contract: CONTRACT_ADDRESS,
       };
 
-      // Must happen before sending. A closed tab must not destroy the reveal secret.
-      saveReceipt(prepared);
+      // Download before sending. The file is the only copy of the reveal secret,
+      // so it must exist before the transaction can be signed.
+      downloadReceipt(prepared);
     } catch (err) {
       toast.show({
         tone: 'error',
@@ -72,7 +72,6 @@ export function SealedVotePanel({
 
     if (confirmed) {
       setReceipt(prepared);
-      downloadReceipt(prepared);
     }
   };
 
@@ -92,7 +91,7 @@ export function SealedVotePanel({
       </Button>
 
       <p className="text-xs text-slate-500">
-        Your choice remains hidden until reveal. Keep the receipt safe.
+        Your choice remains hidden until reveal. Keep the receipt file safe: it is the only copy.
       </p>
 
       <Modal
@@ -102,7 +101,7 @@ export function SealedVotePanel({
         title={receipt ? 'Sealed vote committed' : 'Commit your sealed vote'}
         description={
           receipt
-            ? 'Save the receipt. You need it to reveal and have your vote counted.'
+            ? 'Keep the downloaded receipt. You need it to reveal and have your vote counted.'
             : 'Your commitment cannot be replaced after it is recorded.'
         }
         footer={
@@ -115,7 +114,7 @@ export function SealedVotePanel({
                 onClick={() => downloadReceipt(receipt)}
                 leftIcon={<Download className="h-5 w-5" aria-hidden="true" />}
               >
-                Download receipt
+                Download receipt again
               </Button>
             </>
           ) : (
@@ -147,14 +146,15 @@ export function SealedVotePanel({
 
           {!receipt && (
             <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-              The receipt downloads automatically after confirmation. You must reveal during the
-              reveal phase. Unrevealed votes are not counted.
+              The receipt downloads before you sign. It is not stored in this browser, so keep the
+              file. You must reveal during the reveal phase. Votes that are not revealed
+              are not counted.
             </div>
           )}
 
           {receipt && (
             <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900">
-              The receipt was downloaded and saved in this browser.
+              The receipt was downloaded. Keep the file until the reveal phase is over.
             </div>
           )}
 

@@ -36,58 +36,10 @@ export function computeCommitment(
   return keccak256(encoded);
 }
 
-export function receiptKey(
-  chainId: number,
-  contract: string,
-  account: string,
-  electionId: bigint | number | string,
-): string {
-  return `votechain:receipt:${chainId}:${contract.toLowerCase()}:${account.toLowerCase()}:${String(electionId)}`;
-}
-
-export function saveReceipt(receipt: VoteReceipt): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(
-      receiptKey(receipt.chainId, receipt.contract, receipt.voter, receipt.electionId),
-      JSON.stringify(receipt),
-    );
-  } catch {
-    // Storage full or blocked (private mode). The downloadable receipt is the fallback.
-  }
-}
-
-export function loadReceipt(
-  chainId: number,
-  contract: string,
-  account: string,
-  electionId: bigint | number | string,
-): VoteReceipt | null {
-  if (typeof window === 'undefined') return null;
-  try {
-    const raw = window.localStorage.getItem(receiptKey(chainId, contract, account, electionId));
-    if (!raw) return null;
-    return normaliseReceipt(JSON.parse(raw) as unknown);
-  } catch {
-    // Missing, unreadable or corrupted receipt: treat as absent and let the user upload one.
-    return null;
-  }
-}
-
-export function clearReceipt(
-  chainId: number,
-  contract: string,
-  account: string,
-  electionId: bigint | number | string,
-): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.removeItem(receiptKey(chainId, contract, account, electionId));
-  } catch {
-    // Nothing to do if storage is unavailable.
-  }
-}
-
+/**
+ * Saves the receipt as a JSON file. The salt is never written to browser storage:
+ * the downloaded file is the only copy, and it is required to reveal the vote.
+ */
 export function downloadReceipt(receipt: VoteReceipt): void {
   if (typeof window === 'undefined') return;
   const blob = new Blob([JSON.stringify(receipt, null, 2)], { type: 'application/json' });
